@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Rivabem | Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="scipt.js" defer></script>
+</head>
+<body>
+    <div class="particulas">
+
+    </div>
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Inicio</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#contatos" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main class="cabecalho" id="inicio">
+            <img src="img/foto-perfil.jpeg" alt="foto do Eduardo" class="foto-perfil">
+            <h1>Eduardo Rivabem</h1>
+            <p class="cabecalho-subtitulo">Desenvolvedor Front End</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">Olá! Sou estudante de Sistemas de Informação na Unicamp, especialista em transformar demandas em experiências web interativas e de alto valor. Minha missão é desenvolver páginas diferenciadas, combinando soluções eficientes, código de qualidade e um design que valoriza a identidade do seu negócio.</p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixas">
+            <div class="projetos-card">
+                <a href="meus_projetos/GERADOR_QRCODE/index.html" target="_blank">
+                    <img src="img/gerador qrcode capa.png" alt="gerador de qr code" class="projetos-imagem"></a>
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos">Gerador de QR Code</h3>
+                    <p class="paragrafo-projetos">Digite os seus links e um QR Code único será gerado instantaneamente</p>
+                </div>
+
+            </div>
+            <div class="projetos-card">
+                <a href="meus_projetos/CLONE_IPHONE/index.html" target="_blank">
+                    <img src="img/site iphone capa.png" alt="site iphone" class="projetos-imagem">
+                </a>              
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos">Clone do Site da Apple</h3>
+                    <p class="paragrafo-projetos">Clone da página de venda do Iphone 13</p>
+                </div>
+                
+            </div>
+            <div class="projetos-card">
+                <a href="meus_projetos/GERADOR_TABUADA/index.html" target="_blank"><img src="img/site gerador de tabuada capa.png" alt="Gerador de tabuada" class="projetos-imagem"></a>
+                
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos">Gerador de Tabuadas</h3>
+                    <p class="paragrafo-projetos">Digite o valor que você quiser, e será criada a tabuada dele</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="contatos" id="contatos">
+        <h2 class="contato-titulo">Entre em contato</h2>
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input type="text" placeholder="Nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea name="nome" class="campo-form" placeholder="Digite sua Mensagem" id="mensagem" rows="6"></textarea>
+            </div>
+            <button type="submit" class="botao-form">Me chame no WhatsApp</button>
+
+        </form>
+    </section>
+    <script>
+
+        function enviarWhats(event) {
+            event.preventDefault()
+
+            const nome = document.getElementById('nome').value
+            const mensagem = document.getElementById('mensagem').value
+            const telefone = '5519995362767'
+            const texto = `Olá! Me chamo ${nome}, ${mensagem}`
+            const msgFormatada = encodeURIComponent(texto)
+
+            const url = `https://wa.me/${telefone}?text=${msgFormatada}`
+
+            window.open(url, '_blank')
+        }
+
+
+    </script>
+</body>
+</html>
